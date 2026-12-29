@@ -104,10 +104,10 @@
         raise_layer {
             display-name = "RAISE";
             bindings = <
-&trans     &trans  &trans  &trans   &trans   &trans                     &trans    &trans     &trans     &trans    &kp TILDE     &kp PLUS
+&trans     &trans  &trans  &trans   &trans   &trans                     &trans    &trans     &trans     &trans    &kp TILDE  &kp PLUS
 &kp GRAVE  &kp N1  &kp N2  &kp N3   &kp N4   &kp N5                     &kp N6    &kp N7     &kp N8     &kp N9    &kp N0     &trans
 &kp F1     &kp F2  &kp F3  &kp F4   &kp F5   &kp F6                     &none     &kp LEFT   &kp UP     &kp DOWN  &kp RIGHT  &kp BSLH
-&kp F7     &kp F8  &kp F9  &kp F10  &kp F11  &kp F12  &trans   &trans   &kp RBKT  &kp SLSH   &kp LS(0)  &kp RA(8) &kp RA(9) &kp RA(MINUS)
+&kp F7     &kp F8  &kp F9  &kp F10  &kp F11  &kp F12  &trans   &trans   &kp RBKT  &kp SLASH  &kp LS(0)  &kp RA(8) &kp RA(9)  &kp RA(MINUS)
                            &trans   &trans   &trans   &trans   &trans   &trans    &trans     &trans
             >;
             sensor-bindings = <&inc_dec_kp C_NEXT C_PREV &inc_dec_kp DOWN UP>;
