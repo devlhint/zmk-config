@@ -39,7 +39,7 @@
          * | Tab  |   Q  |   W  |   E  |   R  |   T  |                    |   Y  |   U  |   I  |   O  |   P  |  Ü   |
          * |------+------+------+------+------+------|                    |------+------+------+------+------+------|
          * |LShift|   A  |   S  |   D  |   F  |   G  |-------.    ,-------|   H  |   J  |   K  |   L  |   Ö  |  Ä   |
-         * |------+------+------+------+------+------|   [   |    |    ]  |------+------+------+------+------+------|
+         * |------+------+------+------+------+------|       |    |       |------+------+------+------+------+------|
          * |LCTRL |   Z  |   X  |   C  |   V  |   B  |-------|    |-------|   N  |   M  |   ,  |   .  |   /  |RShift|
          * `-----------------------------------------/       /     \      \-----------------------------------------'
          *                   | LAlt | LGUI |LOWER | /Space  /       \Enter \  |RAISE |BackSP| DEL  |
@@ -63,11 +63,11 @@
          * ,-----------------------------------------.                    ,-----------------------------------------.
          * |  F1  |  F2  |  F3  |  F4  |  F5  |  F6  |                    |  F7  |  F8  |  F9  | F10  | F11  | F12  |
          * |------+------+------+------+------+------|                    |------+------+------+------+------+------|
-         * |   `  |   @  |   @  |   #  |   $  |   %  |-------.    ,-------|   ^  |   &  |   *  |   (  |   )  |   ~  |
+         * |   ^  |   @  |   "  |   §  |   $  |   %  |-------.    ,-------|   (  |   )  |   {  |   }  |   [  |   ]  |
          * |------+------+------+------+------+------|       |    |       |------+------+------+------+------+------|
-         * | CAPS |      |      |      |      |      |       |    |       |      |      |      |      |      |      |
-         * |------+------+------+------+------+------|   [   |    |    ]  |------+------+------+------+------+------|
-         * |      |      |      |      |      |      |-------|    |-------|      |   _  |   +  |   {  |   }  |   |  |
+         * | CAPS |      |      |      |      |      |       |    |       |   &  |   /  |      |      |      |      |
+         * |------+------+------+------+------+------|       |    |       |------+------+------+------+------+------|
+         * |      |      |      |      |      |      |-------|    |-------|      |      |      |      |      |   |  |
          * `-----------------------------------------/       /     \      \-----------------------------------------'
          *                   | LAlt | LGUI |LOWER | /Space  /       \Enter \  |RAISE |BackSP| RGUI |
          *                   |      |      |      |/       /         \      \ |      |      |      |
@@ -78,9 +78,9 @@
             display-name = "LOWER";
             bindings = <
 &kp F1     &kp F2    &kp F3  &kp F4    &kp F5    &kp F6                      &kp F7     &kp F8     &kp F9     &kp F10    &kp F11    &kp F12
-&kp GRAVE  &kp RA(Q)  &kp AT  &kp HASH  &kp DLLR  &kp PRCNT                   &kp CARET  &kp AMPS   &kp STAR   &kp LPAR   &kp RPAR   &kp TILDE
-&kp CAPS     &trans    &trans  &trans    &trans    &trans                      &trans     &trans     &trans     &trans     &trans     &trans
-&trans     &trans    &trans  &trans    &trans    &trans     &trans   &trans  &none      &kp UNDER  &kp PLUS   &kp LBRC   &kp RBRC   &kp RA(NUBS)
+&kp GRAVE  &kp RA(Q)  &kp AT  &kp HASH  &kp DLLR  &kp PRCNT                  &trans     &trans     &trans     &trans     &trans     &trans
+&kp CAPS   &trans    &trans  &trans    &trans    &trans                      &kp CARET  &kp AMPS   &kp none   &kp none   &kp none   &kp none
+&trans     &trans    &trans  &trans    &trans    &trans     &trans   &trans  &none      &kp none   &kp none   &kp none   &kp none   &kp RA(NUBS)
                              &trans    &trans    &trans     &trans   &trans  &trans     &trans     &trans
             >;
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp RIGHT LEFT>;
@@ -88,13 +88,13 @@
 
         /* RAISE
          * ,-----------------------------------------.                    ,-----------------------------------------.
-         * |      |      |      |      |      |      |                    |      |      |      |      |      |      |
+         * |      |      |      |      |      |      |                    |      |      |      |      |   °  |   `  |
          * |------+------+------+------+------+------|                    |------+------+------+------+------+------|
          * |   `  |   1  |   2  |   3  |   4  |   5  |                    |   6  |   7  |   8  |   9  |   0  |      |
          * |------+------+------+------+------+------|                    |------+------+------+------+------+------|
          * |  F1  |  F2  |  F3  |  F4  |  F5  |  F6  |-------.    ,-------|      | Left |  Up  | Down |Right |  #   |
          * |------+------+------+------+------+------|   [   |    |    ]  |------+------+------+------+------+------|
-         * |  F7  |  F8  |  F9  | F10  | F11  | F12  |-------|    |-------|   +  |   -  |   =  |   [  |   ]  |  \   |
+         * |  F7  |  F8  |  F9  | F10  | F11  | F12  |-------|    |-------|   +  |   -  |   =  |   [  |   ]  |  \   |  TODO
          * `-----------------------------------------/       /     \      \-----------------------------------------'
          *                   | LAlt | LGUI |LOWER | /Space  /       \Enter \  |RAISE |BackSP| RGUI |
          *                   |      |      |      |/       /         \      \ |      |      |      |
@@ -104,10 +104,10 @@
         raise_layer {
             display-name = "RAISE";
             bindings = <
-&trans     &trans  &trans  &trans   &trans   &trans                     &trans    &trans     &trans     &trans    &trans     &trans
+&trans     &trans  &trans  &trans   &trans   &trans                     &trans    &trans     &trans     &trans    &kp TILDE     &kp PLUS
 &kp GRAVE  &kp N1  &kp N2  &kp N3   &kp N4   &kp N5                     &kp N6    &kp N7     &kp N8     &kp N9    &kp N0     &trans
 &kp F1     &kp F2  &kp F3  &kp F4   &kp F5   &kp F6                     &none     &kp LEFT   &kp UP     &kp DOWN  &kp RIGHT  &kp BSLH
-&kp F7     &kp F8  &kp F9  &kp F10  &kp F11  &kp F12  &trans   &trans   &kp RBKT  &kp SLSH   &kp LS(0)  &kp RALT(8) &kp RALT(9) &kp RA(MINUS)
+&kp F7     &kp F8  &kp F9  &kp F10  &kp F11  &kp F12  &trans   &trans   &kp RBKT  &kp SLSH   &kp LS(0)  &kp RA(8) &kp RA(9) &kp RA(MINUS)
                            &trans   &trans   &trans   &trans   &trans   &trans    &trans     &trans
             >;
             sensor-bindings = <&inc_dec_kp C_NEXT C_PREV &inc_dec_kp DOWN UP>;
