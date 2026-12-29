@@ -18,34 +18,6 @@
 #define RAISE  2
 #define ADJUST 3
 
-/*
- * Right encoder
- * The stock ZMK Lily58 shield only defines the left encoder, so the right one is added here.
- * It is only switched on for the right half, which has to be built with
- *   cmake-args: -DDTS_EXTRA_CPPFLAGS=-DLILY58_RIGHT_ENCODER
- * Without that flag this block has no effect.
- * If it turns the wrong way round, swap 20 and 21 below.
- */
-/ {
-    right_encoder: encoder_right {
-        compatible = "alps,ec11";
-        a-gpios = <&pro_micro 20 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
-        b-gpios = <&pro_micro 21 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
-        steps = <80>;
-        status = "disabled";
-    };
-};
-
-&sensors {
-    sensors = <&left_encoder &right_encoder>;
-};
-
-#ifdef LILY58_RIGHT_ENCODER
-&right_encoder {
-    status = "okay";
-};
-#endif
-
 / {
     /* LOWER + RAISE = ADJUST (QMK: update_tri_layer_state) */
     conditional_layers {
@@ -177,7 +149,7 @@
     col-gpios
         = <&pro_micro 10 GPIO_ACTIVE_HIGH>
         , <&pro_micro 16 GPIO_ACTIVE_HIGH>
-        , <&pro_micro 14 9999999GPIO_ACTIVE_HIGH>
+        , <&pro_micro 14 GPIO_ACTIVE_HIGH>
         , <&pro_micro 15 GPIO_ACTIVE_HIGH>
         , <&pro_micro 18 GPIO_ACTIVE_HIGH>
         , <&pro_micro 21 GPIO_ACTIVE_HIGH>
