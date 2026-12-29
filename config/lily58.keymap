@@ -170,21 +170,22 @@
     };
 };
 
+//changed from 19 to 21 because of error in PCB
 &kscan0 {
 #ifdef LILY58_RIGHT
     /* rechts: innen -> aussen */
     col-gpios
         = <&pro_micro 10 GPIO_ACTIVE_HIGH>
         , <&pro_micro 16 GPIO_ACTIVE_HIGH>
-        , <&pro_micro 14 GPIO_ACTIVE_HIGH>
+        , <&pro_micro 14 9999999GPIO_ACTIVE_HIGH>
         , <&pro_micro 15 GPIO_ACTIVE_HIGH>
         , <&pro_micro 18 GPIO_ACTIVE_HIGH>
-        , <&pro_micro 21 GPIO_ACTIVE_HIGH> //changed from 19 to 21 because of error in PCB
+        , <&pro_micro 21 GPIO_ACTIVE_HIGH>
         ;
 #else
     /* links: aussen -> innen */
     col-gpios
-        = <&pro_micro 21 GPIO_ACTIVE_HIGH> //changed from 19 to 21 because of error in PCB
+        = <&pro_micro 21 GPIO_ACTIVE_HIGH>
         , <&pro_micro 18 GPIO_ACTIVE_HIGH>
         , <&pro_micro 15 GPIO_ACTIVE_HIGH>
         , <&pro_micro 14 GPIO_ACTIVE_HIGH>
