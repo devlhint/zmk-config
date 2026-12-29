@@ -142,6 +142,11 @@
     };
 };
 
+// No encoder installed, and its pin 21 is used for the outer column below
+&left_encoder {
+    status = "disabled";
+};
+
 //changed from 19 to 21 because of error in PCB
 &kscan0 {
 #ifdef LILY58_RIGHT
