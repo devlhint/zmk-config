@@ -174,17 +174,17 @@
 #ifdef LILY58_RIGHT
     /* rechts: innen -> aussen */
     col-gpios
-        = <&pro_micro 10 GPIO_ACTIVE_HIGH> //changed from 19 to 20 because of error in PCB
+        = <&pro_micro 10 GPIO_ACTIVE_HIGH>
         , <&pro_micro 16 GPIO_ACTIVE_HIGH>
         , <&pro_micro 14 GPIO_ACTIVE_HIGH>
         , <&pro_micro 15 GPIO_ACTIVE_HIGH>
         , <&pro_micro 18 GPIO_ACTIVE_HIGH>
-        , <&pro_micro 20 GPIO_ACTIVE_HIGH>
+        , <&pro_micro 21 GPIO_ACTIVE_HIGH> //changed from 19 to 21 because of error in PCB
         ;
 #else
     /* links: aussen -> innen */
     col-gpios
-        = <&pro_micro 20 GPIO_ACTIVE_HIGH> //changed from 19 to 20 because of error in PCB
+        = <&pro_micro 21 GPIO_ACTIVE_HIGH> //changed from 19 to 21 because of error in PCB
         , <&pro_micro 18 GPIO_ACTIVE_HIGH>
         , <&pro_micro 15 GPIO_ACTIVE_HIGH>
         , <&pro_micro 14 GPIO_ACTIVE_HIGH>
